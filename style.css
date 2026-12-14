@@ -1,0 +1,227 @@
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+}
+
+/* Main Container */
+.game-container {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Header */
+header h1 {
+    color: #243b55;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Player Information */
+.player-info {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    opacity: 0.5;
+    transition: 0.3s;
+}
+
+.player.active {
+    opacity: 1;
+    border-color: #243b55;
+    background: #f0f4f8;
+}
+
+.player h3 {
+    font-size: 15px;
+}
+
+.player p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+/* Player Discs */
+.disc {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.red {
+    background: #ef4444;
+}
+
+.yellow {
+    background: #facc15;
+}
+
+/* Game Status */
+#status {
+    color: #243b55;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Game Board */
+.game-board {
+    background: #2563eb;
+    padding: 10px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    width: 100%;
+    max-width: 490px;
+    margin: auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.cell.red {
+    background: #ef4444;
+}
+
+.cell.yellow {
+    background: #facc15;
+}
+
+.cell.winning {
+    outline: 4px solid #22c55e;
+    outline-offset: -4px;
+}
+
+.cell:focus-visible {
+    outline: 3px solid #111827;
+    outline-offset: 2px;
+}
+
+/* Restart Button */
+.restart-btn {
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.restart-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Instructions */
+.instructions {
+    margin-top: 30px;
+    text-align: left;
+    background: #f3f4f6;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.instructions h3 {
+    color: #243b55;
+    margin-bottom: 12px;
+}
+
+.instructions p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    margin-top: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+
+    .game-container {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .player-info {
+        gap: 7px;
+    }
+
+    .player {
+        padding: 9px 8px;
+        gap: 6px;
+    }
+
+    .player h3 {
+        font-size: 12px;
+    }
+
+    .player p {
+        font-size: 11px;
+    }
+
+    .disc {
+        width: 19px;
+        height: 19px;
+    }
+
+    .game-board {
+        gap: 4px;
+        padding: 7px;
+    }
+
+    #status {
+        font-size: 17px;
+    }
+}
